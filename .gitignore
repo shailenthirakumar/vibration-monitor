@@ -1,0 +1,11 @@
+# Build output
+.pio/
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+# Recorded data
+data/
+# Editor settings, except the list of recommended extensions
+.vscode/*
+!.vscode/extensions.json

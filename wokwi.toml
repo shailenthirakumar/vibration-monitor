@@ -1,0 +1,6 @@
+[wokwi]
+version = 1
+firmware = '.pio/build/simulator/firmware.bin'
+elf = '.pio/build/simulator/firmware.elf'
+# Makes the simulated serial port reachable at rfc2217://localhost:4000
+rfc2217ServerPort = 4000
