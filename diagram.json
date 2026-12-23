@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "vibration-monitor",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": 20,
+      "left": 300,
+      "attrs": { "accelX": "0", "accelY": "0", "accelZ": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": 160,
+      "left": 300,
+      "attrs": { "color": "red", "label": "healthy / faulty" }
+    }
+  ],
+  "connections": [
+    ["$serialMonitor:TX", "nucleo:PA3", "", []],
+    ["$serialMonitor:RX", "nucleo:PA2", "", []],
+    ["imu:VCC", "nucleo:3V3.1", "red", []],
+    ["imu:GND", "nucleo:GND.1", "black", []],
+    ["imu:SDA", "nucleo:D14", "green", []],
+    ["imu:SCL", "nucleo:D15", "yellow", []],
+    ["btn:1.l", "nucleo:D2", "blue", []],
+    ["btn:2.l", "nucleo:GND.9", "black", []]
+  ],
+  "dependencies": {}
+}
